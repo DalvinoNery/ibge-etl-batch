@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  batch:
+    jdbc:
+      initialize-schema: always
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-batch-6.sql
+
+logging:
+  level:
+    root: ERROR
+
+    # Mostra SQL do JdbcTemplate
+    #org.springframework.jdbc.core.JdbcTemplate: DEBUG
+
+    # Mostra parâmetros SQL
+    #org.springframework.jdbc.core.StatementCreatorUtils: TRACE
+
+    # Mostra SQL executado pelo DataSource
+   # org.springframework.jdbc.datasource: DEBUG
+
+    # Mostra SQL do driver PostgreSQL
+    #org.postgresql: DEBUG
+
+app:
+  tse:
+    candidatos-url: https://dadosabertos.tse.jus.br/arquivos/candidatos/2024/1/candidatos-1o-turno.csv
